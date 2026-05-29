@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Usuário</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="container">
+    <?php require "menu.php";?>
+    <h1>Cadastro do usuário</h1>
+    <form action="" id="frmUsuario" name="frmUsuario" method="POST">
+    <div class="row">
+        <div class="col-6">
+            <div class="group-form">
+                <label for="txtCodigoUsuario">Código</label>   
+                <input type="text" name="txtCodigoUsuario" id="txtCodigoUsuario" class="form-control" placeholder="Código" value=""readonly>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="group-form">
+                <label for="txtDataCadastro"> Data de Cadastro</label>
+                <input type="datatime-local" name="txtDataCadastro" id="txtDataCadastro" class="form-control" placeholder="Data do Cadastro" value="<?=date("d-m-y H:i");?>"readonly>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="group-form">
+                <label for="txtNome">Nome</label>
+                <input type="text" name="txtNome" id="txtNome" class="form-control" placeholder="Nome da pessoas" value="">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="group-form">
+                <label for="txtLogin">Login</label>
+                <input type="text" name="txtLogin" id="txtLogin" class="form-control" placeholder="Login" value="">
+            </div>
+        </div>
+    </div>
+     <div class="row">
+        <div class="col">
+            <div class="group-form">
+                <label for="txtSenha">Senha</label>
+                <input type="password" name="txtSenha" id="txtSenha" class="form-control" placeholder="Senha" value="">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="group-form">
+                <label for="txtConfirmaSenha">Confirmação de Senha</label>
+                <input type="password" name="txtConfrimaSenha" id="txtConfirmaSenha" class="form-control" placeholder="Confirmação de Senha" value="">
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
