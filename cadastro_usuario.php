@@ -52,10 +52,24 @@
         <div class="col">
             <div class="group-form">
                 <label for="txtConfirmaSenha">Confirmação de Senha</label>
-                <input type="password" name="txtConfrimaSenha" id="txtConfirmaSenha" class="form-control" placeholder="Confirmação de Senha" value="">
+                <input type="password" name="txtConfrimaSenha" id="txtConfirmaSenha" class="form-control"
+                 placeholder="Confirmação de Senha" value="">
             </div>
         </div>
     </div>
-    
+<br>
+<div class="row">
+    <div class="col-1">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+    </div>
+    <div class="col-1">
+        <button type="reset" class="btn btn-secondary">Limpar</button>
+    </div>
+    <div class="col-1">
+        <button type="button" class="btn btn-danger" id="btnApagar"
+            onclick="apagarRegistro()">Deletar</button>
+    </div>
+</div>                               
+
 </body>
 </html>
