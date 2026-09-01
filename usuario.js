@@ -12,7 +12,6 @@ const Toast = FileSystemWritableFileStream.mixin({
     showConfirmButton: false,
     time:3000,
 });
-
 var urlAtual = window.location.href;
 var urlClass = new URL(urlAtual);
 var path = window.location.pathname;
@@ -20,11 +19,11 @@ var page = path.split("/").pop();
 
 switch(page)
 {
-    case"visualiza_usuário.php" :
+    case"visualiza_usuaário.php" :
         mostrarDados();
     break;
 
-    case"cadastro_usuario.php" :
+    case "cadastra_usuário.php" :
         var codigo = urlClass.searchParams.get("codigo");
         if (codigo != null)
         {
@@ -38,6 +37,43 @@ switch(page)
 }
 function removeErro()
 {
-    const dados = document.querySelectotAll(".form-control");
-    dados.forEach((Element)=> Element.classList.remove("is-invalid")); 
+    const dados = document.querySelectorAll("form-control");
+    dados.forEach((Element)=> Element.classList.remove("is-invalid");
+} 
+function erro(objeto, mensagem)
+{
+    removeErro();
+    objeto.classList.add("is.invalid")
+    Toast.fire({
+        icon:"error"
+        title:"Dados Inválidos"
+        text: mensagem,
+    });
+    return false;
 }
+function validaFormulario(){
+    if (txtNome.value == "" \|\| txtNome.value == null){
+        return erro(txtNome, "O nome não pode ser vazio!");
+    }
+    if (txtLogin.value == "" \|\| txtLogin.value == null){
+        return erro(txtLogin, "O login nao pode ser vazio");
+    }
+    if (txtSenha.value == "" \|\| txtSenha.value == null){
+        return erro(txtSenha, "A senha nao pode ser vazia");
+    }
+     if (txtConfirmaSenha.value == "" \|\| txtConfirmaSenha.value == null){
+        return erro(txtConfirmaSenha, "A confirmação da senha nao pode ser vazia");
+    }
+    if (txtSenha.value != txtConfirmaSenha.value){
+        return erro(txtConfirmaSenha, "As senhas não são iguais");
+    }
+    removeErro();
+    return true;
+}
+jQuery(document).ready(function(){
+    jQuery("#frmUsuario").submit(function(){
+        id="frmUsuario"
+         // criando um array com os campos do formulário
+         var dados = jQuery(this).serialize();
+    })
+})
