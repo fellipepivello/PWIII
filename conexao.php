@@ -3,7 +3,7 @@
     $usuario = "root";
     $senha = "";
     $banco = "meuprojeto";
-    $con = new mysqli ($host, $usuario, $senha, $banco, 3306); //conexão
+    $con = new mysqli ($host, $usuario,$senha,$banco,3306);
 
     if ($con->connect_error)
         {

@@ -12,6 +12,7 @@ const Toast = FileSystemWritableFileStream.mixin({
     showConfirmButton: false,
     time:3000,
 });
+
 var urlAtual = window.location.href;
 var urlClass = new URL(urlAtual);
 var path = window.location.pathname;
@@ -19,11 +20,11 @@ var page = path.split("/").pop();
 
 switch(page)
 {
-    case"visualiza_usuaário.php" :
+    case"visualiza_usuário.php" :
         mostrarDados();
     break;
 
-    case "cadastra_usuário.php" :
+    case "cadastra_usuario.php" :
         var codigo = urlClass.searchParams.get("codigo");
         if (codigo != null)
         {
@@ -37,32 +38,32 @@ switch(page)
 }
 function removeErro()
 {
-    const dados = document.querySelectorAll("form-control");
-    dados.forEach((Element)=> Element.classList.remove("is-invalid");
-} 
-function erro(objeto, mensagem)
+    const dados = document.querySelectotAll(".form-control");
+    dados.forEach((Element)=> Element.classList.remove("is-invalid"));
+}
+function erro(objeto,mensagem)
 {
     removeErro();
-    objeto.classList.add("is.invalid")
+    objeto.classList.add("is.invalid");
     Toast.fire({
-        icon:"error"
-        title:"Dados Inválidos"
+        icon:"error",
+        title: "Dados Inválidos",
         text: mensagem,
     });
     return false;
 }
-function validaFormulario(){
-    if (txtNome.value == "" \|\| txtNome.value == null){
+function validaFomulario(){
+    if (txtNome.value == "" ||txtNome.value == null){
         return erro(txtNome, "O nome não pode ser vazio!");
     }
-    if (txtLogin.value == "" \|\| txtLogin.value == null){
-        return erro(txtLogin, "O login nao pode ser vazio");
+    if (txtLogin.value == "" || txtLogin.value == null){
+        return erro(txtLogin, "O login não pode ser vazio");
     }
-    if (txtSenha.value == "" \|\| txtSenha.value == null){
-        return erro(txtSenha, "A senha nao pode ser vazia");
+    if (txtSenha.value == ""|| txtSenha.value == null){
+        return erro(txtSenha, "A senha não pode ser vazia!");
     }
-     if (txtConfirmaSenha.value == "" \|\| txtConfirmaSenha.value == null){
-        return erro(txtConfirmaSenha, "A confirmação da senha nao pode ser vazia");
+    if (txtConfirmaSenha.value == "" || txtConfirmaSenha.value == null){
+        return erro(txtConfirmaSenha, "A confirmção da senha não pode ser vazia!");
     }
     if (txtSenha.value != txtConfirmaSenha.value){
         return erro(txtConfirmaSenha, "As senhas não são iguais");
@@ -73,7 +74,82 @@ function validaFormulario(){
 jQuery(document).ready(function(){
     jQuery("#frmUsuario").submit(function(){
         id="frmUsuario"
-         // criando um array com os campos do formulário
-         var dados = jQuery(this).serialize();
+        // criando um array com os campos do formulário
+        var dados = jQuery(this).serialize();
+        if (validaFomulario()){
+            jQuery.ajax({
+                type: "POST",
+                url: "funcao/usuario.php",
+                data: dados,
+                success: function(data){
+                    var result = data.split(";");  
+                }
+                if(result[0].trim() =="0"){
+                    toast.fire({
+                        icon: "success",
+                        title: "Sucesso!",
+                        text:"Usuário salvo com sucesso!",
+                    });
+                    window.setTimeout(function(){
+                        window.location.href = 
+                    },3000);
+                }
+                else{
+                    toast.fire({
+                        icon: "error",
+                        title: "Erro!",
+                        text: data,
+                    });
+                }                 
+            })    
+        }       
     })
 })
+function carregaDados(codigo){
+    jQuery.ajax({
+        type: "POST",
+        url: "funcao/usuario.php",
+        data: { buscaCodigo: codigo, buscaCodigo}
+        dataType: "json",
+        success: function(data){
+            txtCodigoUsuario.value = data.codigo;
+            txtDataCadastro.value = data.data_cadastro;
+            txtNome.value = data.nome;
+            txtLogin.value = data.login;
+        }
+        error: function(data){
+            Toast.fire({
+                icon: "error",
+                title: "Erro de requisição!",
+                text: data.responseText,
+            })
+        }
+    });
+}
+function apagarRegistro(){
+    var codigo = txtCodigoUsuario.value;
+    jQuery.ajax({
+        type: "POST",
+        url: "funcao/usuario.php",
+        data: { DeletaUsuario: codigo },
+        dataType: "json",
+        success: function(data){
+            Toast.fire({
+                icon: "success",
+                tittle: "Sucesso!",
+                text: "Usuário deletado com sucesso!",
+            })
+            window.setTimeout(function(){
+                window.location.href = cadastra_usuario.php;
+            }, 3000);
+        }
+        error: function(data){
+            Toast.fire({
+                icon: "error",
+                tittle: "Erro de requisição!",
+                text: data.responseText,
+            });
+        }
+    })
+}
+
